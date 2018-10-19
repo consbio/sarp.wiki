@@ -36,3 +36,12 @@ Old-FIXME:
 * make directory go/src/github.com/consbio and cd to that dir
 * `git clone https://github.com/consbio/mbtileserver`
 * cd into that repo, and `go build .`
+
+## Setup services
+As `ubuntu` user from within repository root (TODO: need repo in different dir than app user home):
+* `sudo cp deploy/service/* /etc/systemd/system/`
+
+Verify that each service runs properly.  For each service name in `deploy/service/<service_name>.service`
+* `sudo service <service_name> start`
+* `sudo service <service_name> status` (look for errors or success)
+* `sudo service <service_name> stop`
