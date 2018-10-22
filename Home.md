@@ -14,9 +14,10 @@ Create user for the application
 * `sudo usermod -a -G www-data app`
 * `sudo usermod -a -G www-data ubuntu`
 
-* `sudo mkdir /sarp`
-* `sudo mkdir /sarp/tiles`
-* `sudo chown -R app:www-data /sarp`
+* `sudo mkdir /var/www/sarp`
+* `sudo mkdir /var/www/sarp/tiles`
+* `sudo mkdir /var/www/sarp/site`
+* `sudo chown -R app:www-data /var/www/sarp`
 
 
 ## Install and build mbtileserver
@@ -27,15 +28,20 @@ Create user for the application
 * `go get https://github.com/consbio/mbtileserver`, this installs `mbtilserver` to `~/go/bin/mbtileserver`
 * edit `~/.profile`: add this line: `PATH="$HOME/go/bin:$PATH"`
 
-Old-FIXME:
-* as ubuntu user: `cd /opt` 
-* `sudo mkdir go`
-* `sudo chown -R app:www-data go`
-* `sudo su app`
-* make directories: go/src, go/pkg, go/bin
-* make directory go/src/github.com/consbio and cd to that dir
-* `git clone https://github.com/consbio/mbtileserver`
-* cd into that repo, and `go build .`
+## Install `nodejs`:
+* `wget -qO- https://deb.nodesource.com/setup_8.x | sudo -E bash -`
+* `sudo apt-get install -y nodejs`
+
+## Install nginx
+Basic instructions here: https://medium.com/@jgefroh/a-guide-to-using-nginx-for-static-websites-d96a9d034940
+and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-18-04
+
+* `sudo apt-get update && sudo apt-get install nginx`
+* `sudo ufw allow 'Nginx Full'`
+* remove the default config file: `sudo rm /etc/nginx/sites-enabled/default`
+* copy `/deploy/nginx.conf` in the repo directory and rename to `/etc/nginx/sites-available/sarp`
+* `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
+* `sudo systemctl restart nginx`
 
 ## Setup services
 As `ubuntu` user from within repository root (TODO: need repo in different dir than app user home):
@@ -45,3 +51,30 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 * `sudo service <service_name> start`
 * `sudo service <service_name> status` (look for errors or success)
 * `sudo service <service_name> stop`
+
+
+## Copying tiles up
+* on local (dev) machine: `scp sarp_summary.mbtiles sarp:/tmp`
+* on remote machine (as `ubuntu` user): `sudo chown app:www-data /tmp/*.mbtiles`
+* `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
+
+
+## Clone the repository
+* `sudo su app`
+* `cd ~`
+
+Temporary (while repo is private): add a deploy key
+* `ssh-keygen -t rsa -b 4096` (accept defaults)
+* `cat ~/.ssh/id_rsa.pub`, copy to clipboard, and paste into a new deploy key at github
+
+* `git clone git@github.com:consbio/sarp.git`
+
+
+## Build and deploy frontend (needed after code updates)
+* `sudo su app`
+* `cd ~/sarp/ui`
+* `npm install`
+* `npm run deploy`
+
+
+
