@@ -4,7 +4,14 @@
 * Create an EC2 micro server based on Ubuntu 18.04 LTS
 * Set root volume to have 100 GB of space
 * Create an elastic IP and assign to that instance
-
+* Create a 4 GB swap file according to instructions here: https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04
+```
+sudo fallocate -l 4G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+* Add this to `/etc/fstab`: `/swapfile none swap sw 0 0`
 
 
 ## Setup accounts and directories
