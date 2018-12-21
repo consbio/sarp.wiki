@@ -27,6 +27,17 @@ Create user for the application
 * `sudo chown -R app:www-data /var/www/sarp`
 
 
+## Clone the repository
+* `sudo su app`
+* `cd ~`
+
+Temporary (while repo is private): add a deploy key
+* `ssh-keygen -t rsa -b 4096` (accept defaults)
+* `cat ~/.ssh/id_rsa.pub`, copy to clipboard, and paste into a new deploy key at github
+
+* `git clone git@github.com:consbio/sarp.git`
+
+
 ## Install and build mbtileserver
 
 * Install go 1.10 according to the installation instructions on the Golang site: https://github.com/golang/go/wiki/Ubuntu
@@ -50,20 +61,22 @@ and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-
 * `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
 * `sudo systemctl restart nginx`
 
-### Install Flask and Gunicorn
+
+## Install Python, pipenv, and python dependencies
 * `sudo apt-get install -y python3 python3-pip`
 * `sudo pip3 install pipenv`
-
 As `app` user
 * `cd ~/sarp`
 * `pipenv --three`
 * `pipenv install`
-* `pipenv shell`
-* verify that the application runs: `export FLASK_APP=api.server` and `flask run`.  
+
+To test that things are working:
+* verify that the application runs: `export FLASK_APP=api.server` and `pipenv run flask run`.  Using another terminal, `curl http://localhost:5000/api/v1/dams/query/State` to verify that the API responds.
 
 
-Then from a new shell, `curl localhost:5000/report/I1`.  If this is unsuccessful, it will print an error message here and in the first shell.  If successful, Ctrl-C to kill it.
-* verify that gunicorn loads it properly: `gunicorn api.server:app -b 0.0.0.0:8001`.  Test it on this new port.
+## Initial data and tiles
+* copy up tiles and data per instructions below
+
 
 ## Setup services
 As `ubuntu` user from within repository root (TODO: need repo in different dir than app user home):
@@ -75,16 +88,8 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 * `sudo service <service_name> stop`
 
 
-## Clone the repository
-* `sudo su app`
-* `cd ~`
 
-Temporary (while repo is private): add a deploy key
-* `ssh-keygen -t rsa -b 4096` (accept defaults)
-* `cat ~/.ssh/id_rsa.pub`, copy to clipboard, and paste into a new deploy key at github
-
-* `git clone git@github.com:consbio/sarp.git`
-
+### Routine data transfer and code updates
 
 ## Copying tiles up
 * on local (dev) machine, copy contents of `sarp/tiles` to server: `scp *.mbtiles sarp:/tmp`
