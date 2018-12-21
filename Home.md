@@ -112,7 +112,7 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 ## Build and deploy frontend (needed after code updates)
 * `sudo su app`
 * `cd ~/sarp/ui`
-* `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all)
+* `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all.  Also note: since we are using an alpha version of react to use hooks, you may have to force install of latest: `npm install react@next react-dom@next`)
 * `npm run deploy`
 
 
