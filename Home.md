@@ -36,6 +36,9 @@ Temporary (while repo is private): add a deploy key
 * `cat ~/.ssh/id_rsa.pub`, copy to clipboard, and paste into a new deploy key at github
 
 * `git clone git@github.com:consbio/sarp.git`
+* `cd sarp`
+* create and populate the environment variables: `vim api/.env` (TODO)
+* create and populate the environment variables: `vim ui/.env` (TODO)
 
 
 ## Install and build mbtileserver
@@ -70,8 +73,10 @@ As `app` user
 * `pipenv --three`
 * `pipenv install`
 
+
 To test that things are working:
 * verify that the application runs: `export FLASK_APP=api.server` and `pipenv run flask run`.  Using another terminal, `curl http://localhost:5000/api/v1/dams/query/State` to verify that the API responds.
+* repeat for `gunicorn`: `pipenv run gunicorn api.server:app -b 0.0.0.0:8001`.
 
 
 ## Initial data and tiles
@@ -79,7 +84,7 @@ To test that things are working:
 
 
 ## Setup services
-As `ubuntu` user from within repository root (TODO: need repo in different dir than app user home):
+As `ubuntu` user from within repository root:
 * `sudo cp deploy/service/* /etc/systemd/system/`
 
 Verify that each service runs properly.  For each service name in `deploy/service/<service_name>.service`
@@ -102,12 +107,12 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 * on local (dev, copy `feather` files in `sarp/data/derived/` to server: `scp *.feather sarp:/tmp`
 * on remote: `sudo su app && cd ~`
 * `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
-* restart `flask`: `sudo service flask restart` then verify the API endpoints are up (TODO).
+* restart `flask`: `sudo service flask restart` then verify the API endpoints are up.
 
 ## Build and deploy frontend (needed after code updates)
 * `sudo su app`
 * `cd ~/sarp/ui`
-* `npm install`
+* `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all)
 * `npm run deploy`
 
 
