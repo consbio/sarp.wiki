@@ -50,6 +50,21 @@ and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-
 * `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
 * `sudo systemctl restart nginx`
 
+### Install Flask and Gunicorn
+* `sudo apt-get install -y python3 python3-pip`
+* `sudo pip3 install pipenv`
+
+As `app` user
+* `cd ~/sarp`
+* `pipenv --three`
+* `pipenv install`
+* `pipenv shell`
+* verify that the application runs: `export FLASK_APP=api.server` and `flask run`.  
+
+
+Then from a new shell, `curl localhost:5000/report/I1`.  If this is unsuccessful, it will print an error message here and in the first shell.  If successful, Ctrl-C to kill it.
+* verify that gunicorn loads it properly: `gunicorn api.server:app -b 0.0.0.0:8001`.  Test it on this new port.
+
 ## Setup services
 As `ubuntu` user from within repository root (TODO: need repo in different dir than app user home):
 * `sudo cp deploy/service/* /etc/systemd/system/`
@@ -58,12 +73,6 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 * `sudo service <service_name> start`
 * `sudo service <service_name> status` (look for errors or success)
 * `sudo service <service_name> stop`
-
-
-## Copying tiles up
-* on local (dev) machine: `scp sarp_summary.mbtiles sarp:/tmp`
-* on remote machine (as `ubuntu` user): `sudo chown app:www-data /tmp/*.mbtiles`
-* `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
 
 
 ## Clone the repository
@@ -76,6 +85,19 @@ Temporary (while repo is private): add a deploy key
 
 * `git clone git@github.com:consbio/sarp.git`
 
+
+## Copying tiles up
+* on local (dev) machine, copy contents of `sarp/tiles` to server: `scp *.mbtiles sarp:/tmp`
+* on remote machine (as `ubuntu` user): `sudo chown app:www-data /tmp/*.mbtiles`
+* `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
+* restart `mbtileserver`: `sudo service mbtileserver restart`
+
+
+## Copying data up
+* on local (dev, copy `feather` files in `sarp/data/derived/` to server: `scp *.feather sarp:/tmp`
+* on remote: `sudo su app && cd ~`
+* `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
+* restart `flask`: `sudo service flask restart` then verify the API endpoints are up (TODO).
 
 ## Build and deploy frontend (needed after code updates)
 * `sudo su app`
