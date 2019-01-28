@@ -105,8 +105,7 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 
 ## Copying data up
 * on local (dev, copy `feather` files in `sarp/data/derived/` to server: `scp *.feather sarp:/tmp`
-* on remote: `sudo su app && cd ~`
-* `sudo mv /tmp/*.mbtiles /var/www/sarp/tiles`
+* on remote: `sudo mv /tmp/*.feather /home/app/sarp/data/derived`
 * restart `flask`: `sudo service flask restart` then verify the API endpoints are up.
 
 ## Build and deploy frontend (needed after code updates)
