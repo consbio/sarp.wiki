@@ -50,7 +50,7 @@ REACT_APP_GOOGLE_ANALYTICS = <GA_KEY>
 * Install go 1.10 according to the installation instructions on the Golang site: https://github.com/golang/go/wiki/Ubuntu
 * note: `go get` installs to ~/go` by default
 * `sudo su app`
-* `go get https://github.com/consbio/mbtileserver`, this installs `mbtilserver` to `~/go/bin/mbtileserver`
+* `go get github.com/consbio/mbtileserver`, this installs `mbtilserver` to `~/go/bin/mbtileserver`
 * edit `~/.profile`: add this line: `PATH="$HOME/go/bin:$PATH"`
 
 ## Install `nodejs`:
