@@ -54,7 +54,8 @@ REACT_APP_GOOGLE_ANALYTICS = <GA_KEY>
 * edit `~/.profile`: add this line: `PATH="$HOME/go/bin:$PATH"`
 
 ## Install `nodejs`:
-* `wget -qO- https://deb.nodesource.com/setup_8.x | sudo -E bash -`
+* as `ubuntu` user
+* `curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -`
 * `sudo apt-get install -y nodejs`
 
 ## Install nginx
@@ -62,9 +63,9 @@ Basic instructions here: https://medium.com/@jgefroh/a-guide-to-using-nginx-for-
 and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-18-04
 
 * `sudo apt-get update && sudo apt-get install nginx`
-* `sudo ufw allow 'Nginx Full'`
+* update firewall to allow nginx: `sudo ufw allow 'Nginx Full'`
 * remove the default config file: `sudo rm /etc/nginx/sites-enabled/default`
-* copy `/deploy/nginx.conf` in the repo directory and rename to `/etc/nginx/sites-available/sarp`
+* copy `/deploy/nginx.conf` in the repo directory and rename to `/etc/nginx/sites-available/sarp`: `sudo cp /home/app/sarp/deploy/nginx.conf /etc/nginx/sites-available/sarp`
 * `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
 * `sudo systemctl restart nginx`
 
@@ -78,9 +79,11 @@ As `app` user
 * `pipenv install`
 
 
-To test that things are working:
+To test that things are working (copy the data up first - below):
 * verify that the application runs: `export FLASK_APP=api.server` and `pipenv run flask run`.  Using another terminal, `curl http://localhost:5000/api/v1/dams/query/State` to verify that the API responds.
 * repeat for `gunicorn`: `pipenv run gunicorn api.server:app -b 0.0.0.0:8001`.
+
+Note: it will raise warnings about Sentry not being configured, even if Senty info is setup in `.env` file above.  This is expected.  Senty is only used when starting up from production service below.
 
 
 ## Initial data and tiles
