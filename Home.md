@@ -30,15 +30,19 @@ Create user for the application
 ## Clone the repository
 * `sudo su app`
 * `cd ~`
-
-Temporary (while repo is private): add a deploy key
-* `ssh-keygen -t rsa -b 4096` (accept defaults)
-* `cat ~/.ssh/id_rsa.pub`, copy to clipboard, and paste into a new deploy key at github
-
-* `git clone git@github.com:consbio/sarp.git`
+`git clone https://github.com/consbio/sarp.git`
 * `cd sarp`
-* create and populate the environment variables: `vim api/.env` (TODO)
-* create and populate the environment variables: `vim ui/.env` (TODO)
+* create and populate the environment variables: `vim api/.env`:
+```
+SENTRY_DSN = <SENTRY_KEY>
+```
+
+* create and populate the environment variables: `vim ui/.env`:
+```
+REACT_APP_MAPBOX_ACCESS_TOKEN = <MB_KEY>
+REACT_APP_SENTRY_DSN = <SENTRY_KEY>
+REACT_APP_GOOGLE_ANALYTICS = <GA_KEY>
+```
 
 
 ## Install and build mbtileserver
