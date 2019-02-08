@@ -69,6 +69,8 @@ and here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-
 * `sudo ln -s /etc/nginx/sites-available/sarp /etc/nginx/sites-enabled/`
 * `sudo systemctl restart nginx`
 
+Setup SSL support according to the instructions [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04).
+
 
 ## Install Python, pipenv, and python dependencies
 * `sudo apt-get install -y python3 python3-pip`
