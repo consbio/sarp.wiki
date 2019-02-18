@@ -123,5 +123,15 @@ Verify that each service runs properly.  For each service name in `deploy/servic
 * `npm install`  (note: if you have updated dependencies, you may need to remove `node_modules` folder and reinstall all.  Also note: since we are using an alpha version of react to use hooks, you may have to force install of latest: `npm install react@next react-dom@next`)
 * `npm run deploy`
 
+## Restart services after server restart
 
+The services don't always restart cleanly after system restart, so also try to run them manually:
+* `sudo service mbtileserver restart`
+* `sudo service flask restart`
+* `sudo service nginx restart`
+
+After that, test the first few steps of the prioritization workflow here: https://connectivity.sarpdata.com/priority
+1. Select state as unit
+2. Select a state
+3. If it shows the filters, everything is working as expected.  Otherwise, if it is not showing state boundaries for selection, there is a problem with `mbtileserver`.  If it is not showing filters, there is a problem with `flask`.  If you can't even boot the application, it is a problem with the `nginx` service or the underlying built JS.
 
